@@ -195,6 +195,99 @@ body {
     box-shadow: -2px 0 0 rgba(0, 242, 234, 0.55), 2px 0 0 rgba(255, 0, 79, 0.55);
 }
 
+/* блок «Мои сайты» */
+.sites {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+.sites--title {
+    font-family: 'valveoracle', sans-serif;
+    font-size: 14px;
+    font-weight: normal;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--text-dim);
+    text-align: center;
+}
+.sites--links {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+.site--tile {
+    width: 100%;
+    height: var(--tile-height);
+    padding: 0 20px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    color: var(--text);
+    text-decoration: none;
+    background-color: var(--tile);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: calc(var(--tile-height) / 2);
+    transition:
+        background-color var(--ease),
+        border-color var(--ease),
+        transform var(--ease);
+}
+.site--icon {
+    flex: none;
+    width: calc(var(--logo-size) * 0.7);
+    height: calc(var(--logo-size) * 0.7);
+    margin-left: calc(var(--logo-size) * 0.15);
+}
+.site--name {
+    flex: 1;
+    font-family: 'valveoracle', sans-serif;
+    font-size: 16px;
+    line-height: 1;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+.site--arrow {
+    flex: none;
+    width: 20px;
+    height: 20px;
+    color: var(--text-dim);
+    transition: transform var(--ease), color var(--ease);
+}
+.site--tile:hover,
+.site--tile:focus-visible {
+    background-color: var(--tile-hover);
+    border-color: rgba(255, 255, 255, 0.22);
+    transform: translateY(-2px);
+}
+.site--tile:hover .site--arrow,
+.site--tile:focus-visible .site--arrow {
+    color: var(--text);
+    transform: translate(2px, -2px);
+}
+.site--tile:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+}
+.site--tile:active {
+    transform: translateY(0);
+}
+
+/* темы при наведении на сайты */
+:root:has(.deadlock:hover),
+:root:has(.deadlock:focus-visible) {
+    --bg: rgb(36, 28, 18);
+    --bg-glow: rgb(64, 48, 26);
+    --card: rgb(70, 54, 32);
+}
+:root:has(.atlas:hover),
+:root:has(.atlas:focus-visible) {
+    --bg: rgb(12, 36, 52);
+    --bg-glow: rgb(20, 60, 86);
+    --card: rgb(24, 70, 100);
+}
+
 /* сенсорные экраны: наведения нет, поэтому подписи видны всегда */
 @media (hover: none) {
     .link--tile {
@@ -205,7 +298,8 @@ body {
         margin-left: 14px;
         opacity: 1;
     }
-    .link--tile:hover {
+    .link--tile:hover,
+    .site--tile:hover {
         transform: none;
     }
 }
@@ -219,7 +313,8 @@ body {
         padding: 28px 18px 20px;
         gap: 20px;
     }
-    .name {
+    .name,
+    .site--name {
         font-size: 15px;
     }
 }
